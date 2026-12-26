@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-const path = readdirSync('/input')[0];
-const lines = readFileSync('/input/' + path, 'utf8').split('\n');
-if (!lines.at(-1)) lines.pop();
-writeFileSync('/output/' + path.slice(0, -2) + 'out', lines.map((line) => [...line].reverse().join('') + '\n').join(''));
+const file = readdirSync('/input')[0];
+const rows = readFileSync('/input/' + file, 'utf8').split('\n');
+if (!rows.at(-1)) rows.length--;
+writeFileSync('/output/' + file.slice(0, -2) + 'out', rows.map((line) => Array.from(line).sort((a, b) => -1).join('') + '\n').join(''));
